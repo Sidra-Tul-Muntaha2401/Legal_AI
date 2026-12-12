@@ -66,6 +66,10 @@ alter table public.chat_messages enable row level security;
 alter table public.legal_queries enable row level security;
 alter table public.ai_usage enable row level security;
 
+-- Newer Supabase projects no longer give the API roles table access by default; RLS below still limits rows.
+grant select, insert, update, delete on public.documents, public.analyses, public.chat_messages, public.legal_queries to authenticated;
+grant select on public.ai_usage to authenticated;
+
 drop policy if exists "own documents" on public.documents;
 create policy "own documents" on public.documents for all to authenticated
   using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
