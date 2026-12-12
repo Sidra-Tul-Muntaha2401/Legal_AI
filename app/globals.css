@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("/fonts/NotoNastaliqUrdu-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("/fonts/NotoNastaliqUrdu-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  --color-background: #f7f8fa;
+  --color-foreground: #101828;
+  --color-card: #ffffff;
+  --color-muted: #f2f4f7;
+  --color-muted-foreground: #667085;
+  --color-border: #e4e7ec;
+  --color-primary: #13315c;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #eef2f8;
+  --color-ring: #2e5aa7;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Urdu text: right-to-left, Nastaliq font, generous line height so the script is readable */
+.urdu {
+  font-family: var(--font-urdu);
+  direction: rtl;
+  text-align: right;
+  line-height: 2.3;
+  font-size: 1.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
